@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Environment Settings
+    "module": "nodenext", // Modern Node ESM support
+    "target": "es2022", // Modern JS syntax, async/await fully supported
+    "moduleResolution": "nodenext",
+    "esModuleInterop": true, // Safe interop with CommonJS modules
+    "forceConsistentCasingInFileNames": true, // Avoid weird casing bugs
+    "strict": true, // Enables all strict type checks
+    "noImplicitAny": true, // Don’t allow implicit any
+    "noImplicitReturns": true, // Ensure functions always return expected type
+    "noFallthroughCasesInSwitch": true, // Catch switch errors
+    "noUncheckedIndexedAccess": true, // Prevent unsafe object access
+    "exactOptionalPropertyTypes": true, // Optional props are truly optional
+    "strictPropertyInitialization": true, // Ensure class properties initialized
+
+    // Node.js Types
+    "lib": ["es2022"],
+    "types": ["node"],
+
+    // Output
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Module Safety
+    "isolatedModules": true, // Needed for some tools like ts-node/ESM
+    "noUncheckedSideEffectImports": true,
+
+    // Speed & 3rd Party Libs
+    "skipLibCheck": true
+  }
+}
