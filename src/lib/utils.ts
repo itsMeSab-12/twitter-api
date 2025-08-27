@@ -1,0 +1,1 @@
+export const errorLogger = (e: Error | string | null) => { console.error(e) };

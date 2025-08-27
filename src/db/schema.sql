@@ -5,7 +5,7 @@ CREATE TABLE users (
     last_name TEXT NOT NULL,
     date_of_birth DATE NOT NULL,
     gender TEXT,
-    address TEXT,
+    home_address TEXT,
     phone_number TEXT UNIQUE,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
@@ -13,7 +13,6 @@ CREATE TABLE users (
 -- 2. Auth Table
 CREATE TABLE auth (
     user_id INTEGER NOT NULL,
-    username TEXT UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
     hashed_password TEXT NOT NULL,
     is_admin BOOLEAN DEFAULT FALSE,
@@ -49,12 +48,12 @@ CREATE INDEX idx_likes_tweet_id ON likes(tweet_id);
 -- 5. Comments Table
 CREATE TABLE comments (
     comment_id INTEGER PRIMARY KEY AUTOINCREMENT,
-    author_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
     content TEXT NOT NULL,
     tweet_id INTEGER,
     reply_to INTEGER,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (author_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
     FOREIGN KEY (tweet_id) REFERENCES tweets(tweet_id) ON DELETE CASCADE,
     FOREIGN KEY (reply_to) REFERENCES comments(comment_id) ON DELETE CASCADE
 );

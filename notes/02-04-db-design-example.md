@@ -67,7 +67,9 @@
     2. Author : ref(Users.UserID)
     3. Content NOT NULL
     4. TweetID : ref(Tweets.TweetID) NULLABLE IF REPLY COMMENT
-    5. ReplyTo : ref(Comments.CommentID) NULLABLE IF TOP LEVEL COMMENT
+    5. ReplyTo : ref(Comments.CommentID) NULLABLE
+    IF TOP LEVEL COMMENT
+    6. CreatedAt : DEFAULT NOW
 
 6. Follows (A->B)
     1. FolloweeID : ref(Users.UserID)

@@ -3,7 +3,7 @@ import path from "path";
 import Database from "better-sqlite3";
 import type { Database as BetterSqlite3Database } from "better-sqlite3";
 
-const dir = path.join(process.cwd(), "database");
+const dir = path.join(process.cwd(), "/src/db-server");
 if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true }); // creates src/db
 }
