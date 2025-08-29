@@ -17,6 +17,8 @@ CREATE TABLE auth (
     hashed_password TEXT NOT NULL,
     is_admin BOOLEAN DEFAULT FALSE,
     failed_login_count INTEGER DEFAULT 0,
+    acc_lock BOOLEAN DEFAULT FALSE,
+    last_lock_time DATETIME DEFAULT NULL
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 

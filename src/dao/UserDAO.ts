@@ -23,24 +23,16 @@ export interface UserRecord {
     created_at: string;
 }
 
-const processUserRowData = (row: UserRecord): User => {
-    return {
-        id: row.user_id,
-        firstName: row.first_name,
-        lastName: row.last_name,
-        dateOfBirth: row.date_of_birth,
-        createdAt: row.created_at
-    }
-}
+
 
 export class UserDAO {
-    find(id: number): User {
+    static find(id: number): User {
         const stmt = db.prepare("SELECT * FROM users WHERE id = (?)");
         const row = stmt.get(id) as UserRecord | null;
         if (!row) throw new NotFoundError("No User with the given id");
-        return processUserRowData(row);
+        return UserDAO.processUserRowData(row);
     }
-    create(data: CreateUserDTO): boolean {
+    static create(data: CreateUserDTO): number {
         //FIXME : Duplicate Insertion
         const { firstName, lastName, dateOfBirth } = data;
         const gender = data.gender || null;
@@ -50,11 +42,11 @@ export class UserDAO {
         const info = stmt.run(firstName, lastName, dateOfBirth, gender, address, phoneNumber);
         const ok = info.changes === 1;
         if (!ok) throw new DatabaseError("There was an error during user creation.");
-        return true;
+        return info.lastInsertRowid as number;
     }
-    update(id: number, data: Partial<CreateUserDTO>): boolean {
+    static update(id: number, data: Partial<CreateUserDTO>): boolean {
 
-        const user = this.find(id);
+        const user = UserDAO.find(id);
         if (!user) throw new NotFoundError("No User with the given id");
 
         const fields: string[] = [];
@@ -97,10 +89,20 @@ export class UserDAO {
         if (!ok) throw new DatabaseError("There was an error during user update.");
         return true;
     }
-    delete(id: number): boolean {
+    static delete(id: number): boolean {
         const stmt = db.prepare("DELETE FROM users WHERE id = ?");
         const info = stmt.run(id);
         if (info.changes === 0) throw new NotFoundError("User record  not found");
         return true;
+    }
+
+    static processUserRowData(row: UserRecord): User {
+        return {
+            id: row.user_id,
+            firstName: row.first_name,
+            lastName: row.last_name,
+            dateOfBirth: row.date_of_birth,
+            createdAt: row.created_at
+        }
     }
 }

@@ -15,8 +15,10 @@ export interface AuthUser {
     id: number;
     email: string;
     hashedPassword: string;
-    isAdmin: boolean;
-    failedLoginCount: number;
+    isAdmin?: boolean;
+    failedLoginCount?: number;
+    accLock?: boolean;
+    lastLockTime?: string;
 }
 
 export interface Tweet {

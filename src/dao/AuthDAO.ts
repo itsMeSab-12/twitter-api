@@ -8,6 +8,8 @@ export interface CreateAuthDTO {
     hashedPassword: string;
     isAdmin?: boolean;
     failedLoginCount?: number;
+    accLock?: boolean;
+    lastLockTime?: string;
 }
 
 export interface AuthRecord {
@@ -16,32 +18,26 @@ export interface AuthRecord {
     hashed_password: string;
     is_admin: boolean;
     failed_login_count: number;
+    acc_lock: boolean;
+    last_lock_time: string;
 }
 
-const processAuthRowData = (row: AuthRecord): AuthUser => {
-    return {
-        id: row.user_id,
-        email: row.email,
-        hashedPassword: row.hashed_password,
-        isAdmin: row.is_admin,
-        failedLoginCount: row.failed_login_count,
-    }
-}
+
 
 export class AuthDAO {
-    find(id: number): AuthUser {
+    static find(id: number): AuthUser {
         const stmt = db.prepare("SELECT * FROM auth WHERE user_id = (?)");
         const row = stmt.get(id) as AuthRecord | null;
         if (!row) throw new NotFoundError("No auth with the given id");
-        return processAuthRowData(row);
+        return AuthDAO.processAuthRowData(row);
     }
-    findByEmail(email: string): AuthUser {
+    static findByEmail(email: string): AuthUser | null {
         const stmt = db.prepare("SELECT * FROM auth WHERE email = (?)");
         const row = stmt.get(email) as AuthRecord | null;
-        if (!row) throw new NotFoundError("No AuthUser with the given email id");
-        return processAuthRowData(row);
+        if (!row) return null;
+        return AuthDAO.processAuthRowData(row);
     }
-    create(data: CreateAuthDTO): boolean {
+    static create(data: CreateAuthDTO): number {
         const stmt = db.prepare("SELECT COUNT(*) as count FROM auth WHERE email = (?)");
         const { count } = stmt.get(data.email) as { count: number };
         if (count !== 0)
@@ -49,13 +45,15 @@ export class AuthDAO {
         const { id, email, hashedPassword } = data;
         const isAdmin = data.isAdmin ?? false;
         const failedLoginCount = data.failedLoginCount ?? 0;
-        const stmt2 = db.prepare("INSERT INTO auth (user_id, email, hashed_password, is_admin, failed_login_count) VALUES (?,?,?,?,?)");
-        const info = stmt2.run(id, email, hashedPassword, isAdmin, failedLoginCount);
+        const accLock = data.accLock ?? false;
+        const lastLockTime = data.lastLockTime ?? "";
+        const stmt2 = db.prepare("INSERT INTO auth (user_id, email, hashed_password, is_admin, failed_login_count, acc_lock, last_acc_lock) VALUES (?,?,?,?,?,?,?)");
+        const info = stmt2.run(id, email, hashedPassword, isAdmin, failedLoginCount, accLock, lastLockTime);
         const ok = info.changes === 1;
         if (!ok) throw new DatabaseError("There was an error during user creation.");
-        return true;
+        return info.lastInsertRowid as number;
     }
-    update(id: number, data: Partial<CreateAuthDTO>): boolean {
+    static update(id: number, data: Partial<CreateAuthDTO>): boolean {
 
         const existing = db.prepare("SELECT * FROM auth WHERE user_id = ?").get(id) as AuthRecord | undefined;
         if (!existing) throw new NotFoundError("Auth record not found");
@@ -79,6 +77,14 @@ export class AuthDAO {
             fields.push("failed_login_count = ?");
             values.push(data.failedLoginCount);
         }
+        if (data.accLock !== undefined) {
+            fields.push("acc_lock = ?");
+            values.push(data.accLock);
+        }
+        if (data.lastLockTime !== undefined) {
+            fields.push("last_lock_time = ?");
+            values.push(data.lastLockTime);
+        }
 
         if (fields.length === 0) return true; // nothing to do, consider it success
 
@@ -90,10 +96,21 @@ export class AuthDAO {
 
         return true;
     }
-    delete(id: number): boolean {
+    static delete(id: number): boolean {
         const stmt = db.prepare("DELETE FROM auth WHERE user_id = ?");
         const info = stmt.run(id);
         if (info.changes === 0) throw new NotFoundError("Auth record  not found");
         return true;
+    }
+    static processAuthRowData(row: AuthRecord): AuthUser {
+        return {
+            id: row.user_id,
+            email: row.email,
+            hashedPassword: row.hashed_password,
+            isAdmin: row.is_admin,
+            failedLoginCount: row.failed_login_count,
+            accLock: row.acc_lock,
+            lastLockTime: row.last_lock_time
+        }
     }
 }
