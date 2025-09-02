@@ -46,9 +46,16 @@ export class AuthDAO {
         const isAdmin = data.isAdmin ?? false;
         const failedLoginCount = data.failedLoginCount ?? 0;
         const accLock = data.accLock ?? false;
-        const lastLockTime = data.lastLockTime ?? "";
-        const stmt2 = db.prepare("INSERT INTO auth (user_id, email, hashed_password, is_admin, failed_login_count, acc_lock, last_acc_lock) VALUES (?,?,?,?,?,?,?)");
-        const info = stmt2.run(id, email, hashedPassword, isAdmin, failedLoginCount, accLock, lastLockTime);
+        const lastLockTime = data.lastLockTime ?? null;
+        console.log({
+            ...data,
+            isAdmin,
+            failedLoginCount,
+            accLock,
+            lastLockTime
+        })
+        const stmt2 = db.prepare("INSERT INTO auth (user_id, email, hashed_password, is_admin, failed_login_count, acc_lock, last_lock_time) VALUES (?,?,?,?,?,?,?)");
+        const info = stmt2.run(id, email, hashedPassword, isAdmin ? 1 : 0, failedLoginCount, accLock ? 1 : 0, lastLockTime);
         const ok = info.changes === 1;
         if (!ok) throw new DatabaseError("There was an error during user creation.");
         return info.lastInsertRowid as number;
@@ -71,7 +78,7 @@ export class AuthDAO {
         }
         if (data.isAdmin !== undefined) {
             fields.push("is_admin = ?");
-            values.push(data.isAdmin);
+            values.push(data.isAdmin ? 1 : 0);
         }
         if (data.failedLoginCount !== undefined) {
             fields.push("failed_login_count = ?");
@@ -79,7 +86,7 @@ export class AuthDAO {
         }
         if (data.accLock !== undefined) {
             fields.push("acc_lock = ?");
-            values.push(data.accLock);
+            values.push(data.accLock ? 1 : 0);
         }
         if (data.lastLockTime !== undefined) {
             fields.push("last_lock_time = ?");

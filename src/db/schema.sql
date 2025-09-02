@@ -1,5 +1,5 @@
 -- 1. Users Table
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users  (
     user_id INTEGER PRIMARY KEY AUTOINCREMENT,
     first_name TEXT NOT NULL,
     last_name TEXT NOT NULL,
@@ -11,19 +11,19 @@ CREATE TABLE users (
 );
 
 -- 2. Auth Table
-CREATE TABLE auth (
+CREATE TABLE IF NOT EXISTS auth (
     user_id INTEGER NOT NULL,
     email TEXT UNIQUE NOT NULL,
     hashed_password TEXT NOT NULL,
     is_admin BOOLEAN DEFAULT FALSE,
     failed_login_count INTEGER DEFAULT 0,
     acc_lock BOOLEAN DEFAULT FALSE,
-    last_lock_time DATETIME DEFAULT NULL
+    last_lock_time DATETIME DEFAULT NULL,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
 -- 3. Tweets Table
-CREATE TABLE tweets (
+CREATE TABLE IF NOT EXISTS tweets (
     tweet_id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
     tweet_content TEXT NOT NULL,
@@ -33,10 +33,10 @@ CREATE TABLE tweets (
     FOREIGN KEY (retweet_of) REFERENCES tweets(tweet_id) ON DELETE SET NULL
 );
 
-CREATE INDEX idx_tweets_user_id ON tweets(user_id);
+CREATE INDEX IF NOT EXISTS idx_tweets_user_id ON tweets(user_id);
 
 -- 4. Likes Table
-CREATE TABLE likes (
+CREATE TABLE IF NOT EXISTS likes (
     tweet_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -45,10 +45,10 @@ CREATE TABLE likes (
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
-CREATE INDEX idx_likes_tweet_id ON likes(tweet_id);
+CREATE INDEX IF NOT EXISTS idx_likes_tweet_id ON likes(tweet_id);
 
 -- 5. Comments Table
-CREATE TABLE comments (
+CREATE TABLE IF NOT EXISTS comments (
     comment_id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
     content TEXT NOT NULL,
@@ -60,10 +60,10 @@ CREATE TABLE comments (
     FOREIGN KEY (reply_to) REFERENCES comments(comment_id) ON DELETE CASCADE
 );
 
-CREATE INDEX idx_comments_tweet_id ON comments(tweet_id);
+CREATE INDEX IF NOT EXISTS idx_comments_tweet_id ON comments(tweet_id);
 
 -- 6. Follows Table
-CREATE TABLE follows (
+CREATE TABLE IF NOT EXISTS follows (
     followee_id INTEGER NOT NULL,
     follower_id INTEGER NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -72,4 +72,4 @@ CREATE TABLE follows (
     FOREIGN KEY (follower_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
-CREATE INDEX idx_follows_followee ON follows(followee_id);
+CREATE INDEX IF NOT EXISTS idx_follows_followee ON follows(followee_id);

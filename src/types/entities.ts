@@ -25,7 +25,7 @@ export interface Tweet {
     id: number;
     userID: number;
     content: string;
-    retweetOf?: number;
+    retweetOf?: number | null;
     createdAt: string;
 }
 

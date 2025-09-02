@@ -27,11 +27,23 @@ export interface UserRecord {
 
 export class UserDAO {
     static find(id: number): User {
-        const stmt = db.prepare("SELECT * FROM users WHERE id = (?)");
+        const stmt = db.prepare("SELECT * FROM users WHERE user_id = (?)");
         const row = stmt.get(id) as UserRecord | null;
         if (!row) throw new NotFoundError("No User with the given id");
         return UserDAO.processUserRowData(row);
     }
+
+    static fetchAll(): User[] {
+        const stmt = db.prepare("SELECT * FROM users");
+        const rows = stmt.all() as UserRecord[];
+        if (!rows || rows.length === 0) return [];
+        const data = [];
+        for (const row of rows) {
+            data.push(UserDAO.processUserRowData(row));
+        }
+        return data;
+    }
+
     static create(data: CreateUserDTO): number {
         //FIXME : Duplicate Insertion
         const { firstName, lastName, dateOfBirth } = data;
@@ -44,6 +56,7 @@ export class UserDAO {
         if (!ok) throw new DatabaseError("There was an error during user creation.");
         return info.lastInsertRowid as number;
     }
+
     static update(id: number, data: Partial<CreateUserDTO>): boolean {
 
         const user = UserDAO.find(id);
@@ -80,7 +93,7 @@ export class UserDAO {
         if (fields.length === 0)
             return true;
 
-        const query = `UPDATE users SET ${fields.join(",")} WHERE id = ?`;
+        const query = `UPDATE users SET ${fields.join(",")} WHERE user_id = ?`;
         values.push(id);
         const stmt = db.prepare(query);
         const info = stmt.run(...values);
@@ -89,8 +102,9 @@ export class UserDAO {
         if (!ok) throw new DatabaseError("There was an error during user update.");
         return true;
     }
+
     static delete(id: number): boolean {
-        const stmt = db.prepare("DELETE FROM users WHERE id = ?");
+        const stmt = db.prepare("DELETE FROM users WHERE user_id = ?");
         const info = stmt.run(id);
         if (info.changes === 0) throw new NotFoundError("User record  not found");
         return true;
