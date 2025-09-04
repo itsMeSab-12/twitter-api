@@ -17,7 +17,7 @@ export interface UserRecord {
     first_name: string;
     last_name: string;
     date_of_birth: string;
-    gender: string;
+    gender: Gender;
     home_address: string;
     phone_number: string;
     created_at: string;
@@ -111,12 +111,19 @@ export class UserDAO {
     }
 
     static processUserRowData(row: UserRecord): User {
-        return {
+        const user: User = {
             id: row.user_id,
             firstName: row.first_name,
             lastName: row.last_name,
             dateOfBirth: row.date_of_birth,
             createdAt: row.created_at
-        }
+        };
+
+        if (row.gender)
+            user.gender = row.gender;
+        if (row.home_address)
+            user.address = row.home_address;
+
+        return user;
     }
 }

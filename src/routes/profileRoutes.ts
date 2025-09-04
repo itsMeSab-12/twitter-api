@@ -1,13 +1,23 @@
 import { Router } from "express";
 import { authMiddleware } from "../lib/customMiddlewares";
-import { getMyProfileController, getMyTweetsController, getUserProfileController, getUserTweetsController } from "../controllers/profileControllers";
+import {
+    deleteUserProfileController,
+    getAllUsersController,
+    getMyProfileController,
+    getMyTweetsController,
+    getUserProfileController,
+    getUserTweetsController,
+    updateUserProfileController
+} from "../controllers/profileControllers";
 
 const router = Router();
+router.get("/", getAllUsersController);
 router.get("/me", authMiddleware, getMyProfileController);
 router.get("/me/tweets", authMiddleware, getMyTweetsController);
-router.get("/:id", authMiddleware, getUserProfileController);
-router.get("/:id/tweets", authMiddleware, getUserTweetsController);
-
+router.get("/:id", getUserProfileController);
+router.get("/:id/tweets", getUserTweetsController);
+router.patch("/me", authMiddleware, updateUserProfileController);
+router.delete("/me", authMiddleware, deleteUserProfileController);
 //TODO: update user profile, follow user, unfollow user, delete user/account
 
 

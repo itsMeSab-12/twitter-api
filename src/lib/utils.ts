@@ -2,7 +2,16 @@
 import bcrypt from 'bcrypt';
 import jwt from "jsonwebtoken";
 import { ZodError } from "zod";
-import { DatabaseError, DuplicateError, InvalidCredentialsError, InvalidInputParameters, LockedAccountAccessError } from "../lib/customErrors";
+import {
+    DatabaseError,
+    DuplicateError,
+    InvalidCredentialsError,
+    InvalidInputParameters,
+    LockedAccountAccessError,
+    NotFoundError,
+    TweetContentInvalidError,
+    UnauthorizedAccessError
+} from "../lib/customErrors";
 import { HTTPStatusCode } from "../types/common";
 
 export const errorLogger = (e: Error | string | null) => { console.error(e) };
@@ -52,7 +61,14 @@ export const errorHandler = (err: unknown): {
         return { status: 403, message: "The Account has been locked due to repeated incorrect login attempts. Please try again in some time", payload: null };
     } else if (err instanceof InvalidInputParameters) {
         return { status: 400, message: "The Input parameter is not valid", payload: null };
-    } else {
+    } else if (err instanceof NotFoundError) {
+        return { status: 404, message: "The requested resource is not found", payload: null };
+    } else if (err instanceof TweetContentInvalidError) {
+        return { status: 400, message: `Tweet content invalid : ${err.message}`, payload: null };
+    } else if (err instanceof UnauthorizedAccessError) {
+        return { status: 401, message: `Unauthorized Access: ${err.message}`, payload: null };
+    }
+    else {
         return {
             status: 500, message: "Unexpected Error", payload: null
         };

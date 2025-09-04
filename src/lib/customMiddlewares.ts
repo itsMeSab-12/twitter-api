@@ -18,7 +18,9 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
 
         next();
         return res;
-    } catch {
-        return res.status(401).json({ message: "Unauthorized" });
+    } catch (err) {
+        if (err instanceof UnauthorizedAccessError)
+            return res.status(401).json({ message: `Unauthorized Access : ${err.message}` });
+        return res.status(401).json({ message: `Unauthorized Access` });
     }
 }

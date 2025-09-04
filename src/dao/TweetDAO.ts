@@ -64,9 +64,9 @@ export class TweetDAO {
 
     }
 
-    static createTweet(data: CreateTweetDTO): number {
+    static create(data: CreateTweetDTO): number {
         const { userid, content, retweetOf } = data;
-        const stmt = db.prepare("INSERT INTO tweets (user_id, content, retweet_of) VALUES (?,?,?)");
+        const stmt = db.prepare("INSERT INTO tweets (user_id, tweet_content, retweet_of) VALUES (?,?,?)");
         const info = stmt.run(userid, content, retweetOf);
         const ok = info.changes === 1;
         if (!ok) throw new DatabaseError("There was an error during tweet creation.");
@@ -77,7 +77,7 @@ export class TweetDAO {
         TweetDAO.find(id);
         const updatedContent = data.content.trim()
         if (updatedContent) {
-            const stmt = db.prepare("UPDATE tweets SET content = ? WHERE tweet_id = ?");
+            const stmt = db.prepare("UPDATE tweets SET tweet_content = ? WHERE tweet_id = ?");
             const info = stmt.run(updatedContent, id);
             const ok = info.changes === 1;
             if (!ok) throw new DatabaseError("There was an error during tweet update.");
