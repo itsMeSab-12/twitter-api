@@ -6,44 +6,32 @@ import type { CreateTweetDTO } from "../dao/TweetDAO";
 export const tweetService = {
 
     async getAllTweets() {
-        try {
-            const tweets = TweetDAO.fetchAll();
-            return tweets;
-        } catch (err) {
-            throw err;
-        }
+        const tweets = TweetDAO.fetchAll();
+        return tweets;
     },
     async getTweetsOfUser(userId: number) {
-        try {
-            const user = UserDAO.find(userId);
-            const tweets = TweetDAO.fetchOfUser(userId);
-            return {
-                id: user.id,
-                name: `${user.firstName} ${user.lastName}`,
-                dateOfBirth: user.dateOfBirth,
-                tweets
-            }
-        } catch (err) {
-            throw err;
+        const user = UserDAO.find(userId);
+        const tweets = TweetDAO.fetchOfUser(userId);
+        return {
+            id: user.id,
+            name: `${user.firstName} ${user.lastName}`,
+            dateOfBirth: user.dateOfBirth,
+            tweets
         }
     },
     async getTweetWithUserInfo(tweetId: number) {
-        try {
-            const tweet = TweetDAO.find(tweetId);
-            const user = UserDAO.find(tweet.userID);
-            return {
-                id: tweet.id,
-                content: tweet.content,
-                retweetOf: tweet.retweetOf,
-                createdAt: tweet.createdAt,
-                author: {
-                    id: user.id,
-                    name: `${user.firstName} ${user.lastName}`,
-                    dateOfBirth: user.dateOfBirth,
-                }
+        const tweet = TweetDAO.find(tweetId);
+        const user = UserDAO.find(tweet.userID);
+        return {
+            id: tweet.id,
+            content: tweet.content,
+            retweetOf: tweet.retweetOf,
+            createdAt: tweet.createdAt,
+            author: {
+                id: user.id,
+                name: `${user.firstName} ${user.lastName}`,
+                dateOfBirth: user.dateOfBirth,
             }
-        } catch (err) {
-            throw err;
         }
     },
     async createTweet(userId: number, content: string) {
@@ -57,13 +45,9 @@ export const tweetService = {
         return TweetDAO.create(input);
     },
     async createRetweet(userId: number, tweetId: number) {
-        try {
-            const originalTweet = await TweetDAO.find(tweetId);
-            const input: CreateTweetDTO = { userid: userId, content: originalTweet.content, retweetOf: tweetId };
-            return TweetDAO.create(input);
-        } catch (err) {
-            throw err;
-        }
+        const originalTweet = TweetDAO.find(tweetId);
+        const input: CreateTweetDTO = { userid: userId, content: originalTweet.content, retweetOf: tweetId };
+        return TweetDAO.create(input);
     },
     async updateTweet(tweetId: number, data: { content: string }) {
         return TweetDAO.update(tweetId, data);

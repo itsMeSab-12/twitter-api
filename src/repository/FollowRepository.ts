@@ -24,7 +24,7 @@ export class FollowRepository {
             const rows = stmt.all(userID) as Follower[];
             return rows;
         } catch (err) {
-            throw new DatabaseError();
+            throw new DatabaseError("Error fetching followers information.");
         }
     }
     static fetchFollowingWithProfile(userID: number): Follower[] {
@@ -42,7 +42,7 @@ export class FollowRepository {
             const rows = stmt.all(userID) as Follower[];
             return rows;
         } catch (err) {
-            throw new DatabaseError();
+            throw new DatabaseError("Error fetching following information.");
         }
     }
 }
