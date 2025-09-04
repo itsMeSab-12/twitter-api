@@ -47,5 +47,5 @@ export interface Comment {
 export interface Follow {
     followeeID: number;
     followerID: number;
-    createdAt: number;
+    createdAt: string;
 }

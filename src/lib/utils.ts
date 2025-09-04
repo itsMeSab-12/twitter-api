@@ -54,15 +54,15 @@ export const errorHandler = (err: unknown): {
     } else if (err instanceof InvalidCredentialsError) {
         return { status: 401, message: "Invalid email or password", payload: null };
     } else if (err instanceof DuplicateError) {
-        return { status: 409, message: "User with the given Email Already Exists", payload: null };
+        return { status: 409, message: err.message || "User with the given Email Already Exists", payload: null };
     } else if (err instanceof DatabaseError) {
         return { status: 500, message: "Internal Server Error", payload: null };
     } else if (err instanceof LockedAccountAccessError) {
         return { status: 403, message: "The Account has been locked due to repeated incorrect login attempts. Please try again in some time", payload: null };
     } else if (err instanceof InvalidInputParameters) {
-        return { status: 400, message: "The Input parameter is not valid", payload: null };
+        return { status: 400, message: `The Input parameter is not valid : ${err.message}`, payload: null };
     } else if (err instanceof NotFoundError) {
-        return { status: 404, message: "The requested resource is not found", payload: null };
+        return { status: 404, message: err.message || "The requested resource is not found", payload: null };
     } else if (err instanceof TweetContentInvalidError) {
         return { status: 400, message: `Tweet content invalid : ${err.message}`, payload: null };
     } else if (err instanceof UnauthorizedAccessError) {

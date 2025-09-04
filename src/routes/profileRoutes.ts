@@ -9,6 +9,12 @@ import {
     getUserTweetsController,
     updateUserProfileController
 } from "../controllers/profileControllers";
+import {
+    followUserController,
+    unfollowUserController,
+    listFollowersController,
+    listFollowingController,
+} from "../controllers/followController";
 
 const router = Router();
 router.get("/", getAllUsersController);
@@ -18,7 +24,10 @@ router.get("/:id", getUserProfileController);
 router.get("/:id/tweets", getUserTweetsController);
 router.patch("/me", authMiddleware, updateUserProfileController);
 router.delete("/me", authMiddleware, deleteUserProfileController);
-//TODO: update user profile, follow user, unfollow user, delete user/account
+router.post("/:id/follow", authMiddleware, followUserController);
+router.delete("/:id/follow", authMiddleware, unfollowUserController);
+router.get("/me/followers", authMiddleware, listFollowersController);
+router.get("/me/following", authMiddleware, listFollowingController);
 
 
 export default router;

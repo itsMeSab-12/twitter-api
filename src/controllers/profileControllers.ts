@@ -51,7 +51,7 @@ export const getUserTweetsController = async (req: Request, res: Response) => {
 }
 export const getAllUsersController = async (req: Request, res: Response) => {
     try {
-        const users = profileService.getAllProfiles();
+        const users = await profileService.getAllProfiles();
         return res.status(200).json({ message: "User profiles fetched successfully", payload: users });
     } catch (err) {
         const { status, message } = errorHandler(err);
