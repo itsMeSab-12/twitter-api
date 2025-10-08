@@ -1,5 +1,5 @@
 
-# 🧩 Where to Perform Joins
+# 🧩 Repository Layer
 
 **DAOs should ideally handle only one table (or a tightly related group of tables)**. The moment we need **data combined from multiple tables** (e.g., tweets + user info), we are stepping into a different layer of responsibility.
 

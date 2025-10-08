@@ -1,4 +1,6 @@
-# **How the DAO pattern fits into a modern layered backend architecture**, when **caching, queues, and microservices**
+# DAO Pattern Explained
+
+How the DAO pattern fits into a modern layered backend architecture**, when **caching, queues, and microservices**
 
 ---
 

@@ -4,6 +4,7 @@ import authRoutes from "./routes/authRoutes";
 import profileRoutes from "./routes/profileRoutes";
 import tweetRoutes from "./routes/tweetRoutes";
 import timelineRoutes from "./routes/timelineRoutes";
+
 const app = express();
 /* ------------------------------- middlewares ------------------------------ */
 app.use(express.json());

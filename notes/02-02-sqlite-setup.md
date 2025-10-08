@@ -1,4 +1,4 @@
-# GOOD PRACTICES FOR SECURE ROBUST DB (SQLITE)
+# Good Practices for Secure and Robust SQLite Setup
 
 ---
 

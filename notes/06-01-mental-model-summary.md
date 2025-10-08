@@ -1,4 +1,5 @@
-🎉 Nice — that’s exactly the mental model you want.
+# Mental Model of Clean Architecture (Web)
+
 What you just wrote is essentially the standard “clean architecture” layering that most teams use (even if they don’t all use the same names). It also makes refactoring, scaling, and testing much easier.
 
 Here’s a slightly more formal way to think about what you have:

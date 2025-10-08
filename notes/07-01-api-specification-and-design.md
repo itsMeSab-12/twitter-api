@@ -1,4 +1,5 @@
-Excellent — this is the *right* next thing to focus on. You’ve nailed the technical layering, now you’re asking: *what do I even build on top of it, and how should it look?*
+# API Design & Specification
+
 That’s API design.
 
 Here’s how industry folks usually approach it — think of it in **three stages**:

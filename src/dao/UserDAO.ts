@@ -23,8 +23,6 @@ export interface UserRecord {
     created_at: string;
 }
 
-
-
 export class UserDAO {
     static find(id: number): User {
         const stmt = db.prepare("SELECT * FROM users WHERE user_id = (?)");
